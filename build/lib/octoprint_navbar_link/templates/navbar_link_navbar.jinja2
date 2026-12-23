@@ -1,0 +1,3 @@
+<ul class="nav" data-bind="foreach: rightLinks">
+    <li><a data-bind="click: $root.openLink, attr: {href: url, target: new_tab ? '_blank' : '_self', rel: new_tab ? 'noopener noreferrer' : null}"><!-- ko if: icon_class --><i data-bind="attr: {'class': 'navbar-link-icon ' + icon_class}"></i><!-- /ko --> <span data-bind="text: text"></span></a></li>
+</ul>

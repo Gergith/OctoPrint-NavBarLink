@@ -1,0 +1,27 @@
+/* Right: our nested list sits inside OctoPrint's own navbar item */
+#navbar_plugin_navbar_link > ul.nav {
+    margin: 0;
+}
+
+/* Icons */
+#navbar .navbar-link-icon {
+    margin-right: 3px;
+}
+
+/* Left: sits next to the brand */
+#navbar_link_left {
+    float: left;
+}
+
+/* Center: centered within the navbar container */
+#navbar .nav-collapse.navbar-link-has-center {
+    position: relative;
+}
+#navbar_link_center {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    float: none;
+    margin: 0;
+}

@@ -1,0 +1,12 @@
+MANIFEST.in
+setup.py
+OctoPrint_NavbarLink.egg-info/PKG-INFO
+OctoPrint_NavbarLink.egg-info/SOURCES.txt
+OctoPrint_NavbarLink.egg-info/dependency_links.txt
+OctoPrint_NavbarLink.egg-info/entry_points.txt
+OctoPrint_NavbarLink.egg-info/top_level.txt
+octoprint_navbar_link/__init__.py
+octoprint_navbar_link/static/css/navbar_link.css
+octoprint_navbar_link/static/js/navbar_link.js
+octoprint_navbar_link/templates/navbar_link_navbar.jinja2
+octoprint_navbar_link/templates/navbar_link_settings.jinja2
