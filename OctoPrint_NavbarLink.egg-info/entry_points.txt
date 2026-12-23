@@ -1,2 +1,0 @@
-[octoprint.plugin]
-navbar_link = octoprint_navbar_link
