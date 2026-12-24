@@ -1,2 +1,3 @@
 recursive-include octoprint_navbar_link/templates *
 recursive-include octoprint_navbar_link/static *
+include LICENSE

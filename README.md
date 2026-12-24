@@ -79,4 +79,4 @@ Something wrong, or an idea? [Open an issue](../../issues). Navbar Link is writt
 
 ## License
 
-AGPLv3
+[AGPLv3](LICENSE)
