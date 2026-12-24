@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "description": "Only for the browser tests and the README pictures. The plugin itself doesn't use Node.",
+  "scripts": {
+    "test": "node tests/browser.js",
+    "pictures": "node docs/screenshots/make.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}
