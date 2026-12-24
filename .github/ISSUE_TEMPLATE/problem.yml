@@ -1,0 +1,25 @@
+name: Report a problem
+description: Something doesn't work as it should
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead? Remove any addresses you'd rather keep private.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Navbar Link version
+      description: It's in OctoPrint's Settings, under Plugin Manager.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: OctoPrint version and browser
+      placeholder: OctoPrint 2.0.0 on OctoPi, Firefox on Windows
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Errors in the browser console
+      description: Press F12, choose Console, reload the page and copy anything in red.

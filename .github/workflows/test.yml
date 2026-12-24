@@ -22,7 +22,8 @@ jobs:
         browser: [chromium, firefox, webkit]
         include:
           - { octoprint: "1.11.*", python: "3.11", browser: chromium }
-          - { octoprint: "1.10.*", python: "3.11", browser: chromium }
+          # OctoPrint 1.10 doesn't start with newer versions of this library.
+          - { octoprint: "1.10.*", python: "3.11", browser: chromium, also: "limits<4" }
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -35,7 +36,7 @@ jobs:
           node-version: 22
       - name: Install OctoPrint and the plugin
         run: |
-          pip install "octoprint==${{ matrix.octoprint }}"
+          pip install "octoprint==${{ matrix.octoprint }}" ${{ matrix.also && format('"{0}"', matrix.also) }}
           pip install .
           octoprint --version
       - run: npm ci

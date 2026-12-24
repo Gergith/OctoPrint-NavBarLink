@@ -1,0 +1,33 @@
+name: Release
+
+# Press "Run workflow" on main to publish the version in setup.py. OctoPrint
+# then offers it to everyone who has the plugin.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/test.yml
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Publish
+        run: |
+          version=$(sed -n 's/^plugin_version = "\(.*\)"/\1/p' setup.py)
+          if gh release view "$version" >/dev/null 2>&1; then
+            echo "::error::$version is already published. Raise the version in setup.py first."
+            exit 1
+          fi
+          scripts/release-notes.sh "$version" > notes.md
+          gh release create "$version" --target "$GITHUB_SHA" --notes-file notes.md --title "Navbar Link $version"
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,64 +1,81 @@
-# OctoPrint-NavbarLink
+<div align="center">
 
-Add your own links to OctoPrint's top navigation bar, such as a camera page,
-a dashboard, a wiki, or any other service on your network, and manage them
-from the plugin's settings page.
+# Navbar Link
 
-## Features
+**Your own links in OctoPrint's top bar.**
 
-- Multiple links, each with its own text and URL
-- Left, center, or right alignment per link
-- Optional Font Awesome icon per link, with a type-to-search picker
-- Enable or disable links without deleting them
-- Reorder links with up/down buttons
-- Export and import your link list as JSON
-- Optional "reuse tab": focus the tab a link opened earlier instead of
-  opening another one (best effort, depends on the browser)
+[Install](#install) · [Set up](#set-up) · [What's new](CHANGELOG.md) · [Report a problem](../../issues)
 
-## Installation
+</div>
 
-In OctoPrint, go to **Settings > Plugin Manager > Get More > ...from URL** and enter:
+Do you keep a camera page, a dashboard or a wiki open next to OctoPrint? This OctoPrint plugin puts them one click away, in the bar at the top of every page.
 
-```
-https://github.com/Gergith/OctoPrint-NavBarLink/archive/main.zip
-```
+![OctoPrint's top bar with four added links: Dashboard on the left, Camera in the center, Spools and Wiki on the right.](docs/images/navbar.png)
 
-Restart OctoPrint afterward.
+- **As many links as you like**, each with its own text and URL.
+- **Left, center or right**, chosen for each link.
+- **Icons.** Type to search the ones OctoPrint already has.
+- **Reuse tab.** Go back to the tab a link opened earlier instead of opening another.
+- **Disable a link** without deleting it.
+- **Export and import** your list as a file.
 
-## Configuration
+## Install
 
-Open **Settings > Navbar Link**. Click **Add link**, fill in the text and URL,
-choose an alignment, and click **Save**.
+1. In OctoPrint, open *Settings*, then *Plugin Manager*, and press *Get More*.
+2. Under *… from URL*, paste this address and press *Install*:
 
-Each link has these options:
+   ```
+   https://github.com/Gergith/OctoPrint-NavBarLink/archive/main.zip
+   ```
+
+3. Restart OctoPrint when it asks, then reload the page.
+
+It's tested with OctoPrint 1.10, 1.11 and 2.0.
+
+## Set up
+
+Open *Settings*, then *Navbar Link*. Press *Add link*, fill in the text and URL, and press *Save*. The link appears right away.
+
+![The Navbar Link settings, with four links. Typing "cam" in an icon field lists matching icons.](docs/images/settings.png)
 
 | Option | What it does |
 | --- | --- |
-| Text | The label shown in the navbar |
-| Icon | A Font Awesome icon; click the field and type to search |
-| URL | Where the link goes. Links with an empty URL are hidden |
-| Enabled | Untick to hide a link without deleting it |
-| Alignment | Left, center, or right |
-| New tab | Open the link in a new tab |
-| Reuse tab | Focus the tab this link opened earlier instead of opening another |
+| Text | The words shown in the bar. Leave it empty to show only the icon. |
+| Icon | Click the field and type to search. Leave it empty for no icon. |
+| URL | Where the link goes. A link without a URL is hidden. |
+| Enabled | Untick it to hide the link and keep it in your list. |
+| Left, Center, Right | Where in the bar the link goes. |
+| New tab | Opens the link in a new tab. |
+| Reuse tab | Goes back to the tab this link opened earlier, if it's still open. |
 
-Use the arrow buttons to reorder links. Order only matters among links that
-share an alignment. **Export** saves your list as a JSON file, and **Import**
-adds links from one (tick "Replace current list on import" to replace instead).
-Imported links only take effect after you click **Save**.
+The arrows change the order of links that are in the same part of the bar.
 
-## Notes
+## Questions
 
-- Tested on OctoPrint 2.0.0, in Chromium only. Other browsers are untested.
-- "Reuse tab" relies on named browser windows, so behavior varies by browser.
-  Some browsers forget a tab's name once you browse to a different site in it,
-  and tabs opened before the feature existed can't be detected.
-- Links using "Reuse tab" don't use `noopener`, so a page opened that way can
-  reach the OctoPrint tab that opened it. Untick "Reuse tab" for links to sites
-  you don't trust.
-- Links starting with `javascript:`, `data:`, or `vbscript:` are never shown.
-- Upgrading from the original single-link version converts your existing link
-  automatically.
+**Reuse tab opened another tab anyway. Why?**
+It only finds tabs that the link itself opened. Some browsers also forget the tab once you go to a different site in it.
+
+**Is Reuse tab safe for any site?**
+Use it for sites you trust, such as your own. A page opened that way can send the OctoPrint tab to another address. Untick *Reuse tab* for other sites.
+
+**Does importing replace my list?**
+No, it adds to it, unless you tick *Replace current list on import*. Nothing changes until you press *Save*.
+
+**An imported link lost its URL. Why?**
+Addresses that could run code inside OctoPrint, such as ones starting with `javascript:`, are cleared.
+
+## What has been tested
+
+A person uses it on an OctoPi with OctoPrint 2.0 and Firefox. Automatic tests use it in a real OctoPrint with Firefox, Chromium and Safari's engine after every change. Some things haven't been tried yet, such as phones and updating from inside OctoPrint.
+
+[See the full chart](docs/testing.md) of what has been tested, how, and by whom.
+
+## More
+
+- [What changed in each version](CHANGELOG.md)
+- [How it works, and how to change it](docs/development.md)
+
+Something wrong, or an idea? [Open an issue](../../issues). Navbar Link is written with the help of AI and tested on a real OctoPi.
 
 ## License
 

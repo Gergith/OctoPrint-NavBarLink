@@ -188,8 +188,12 @@ step("Leaves no errors in the browser console", async () => assert.deepEqual(err
     page = await context.newPage();
     page.setDefaultTimeout(30000);
     page.on("pageerror", (e) => errors.push(e.message));
-    // OctoPrint logs a problem of its own when its error tracking is turned off, as here.
-    page.on("console", (m) => { if (m.type() === "error" && /bind|navbar_?link/i.test(m.text())) errors.push(m.text()); });
+    // Only the first line: the rest is a stack trace. ErrorTrackingViewModel is OctoPrint's
+    // own, and complains because this test turns its software update plugin off.
+    page.on("console", (m) => {
+      const line = m.text().split("\n")[0];
+      if (m.type() === "error" && /bind|navbar_?link/i.test(line) && !/ErrorTrackingViewModel/.test(line)) errors.push(line);
+    });
     await signIn(page, octoprint.url);
     console.log(`${browserName} ${browser.version()}`);
     for (const [name, run] of steps) {
