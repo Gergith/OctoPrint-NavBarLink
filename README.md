@@ -66,7 +66,7 @@ Addresses that could run code inside OctoPrint, such as ones starting with `java
 
 ## What has been tested
 
-A person uses it on an OctoPi with OctoPrint 2.0 and Firefox. Automatic tests use it in a real OctoPrint with Firefox, Chromium and Safari's engine after every change. Some things haven't been tried yet, such as phones and updating from inside OctoPrint.
+A person uses it on an OctoPi with OctoPrint 2.0 and Firefox. Automatic tests use it in a real OctoPrint with Firefox, Chromium and Safari's engine after every change. Some things haven't been tried yet, such as phones and OctoPrint on Windows or macOS.
 
 [See the full chart](docs/testing.md) of what has been tested, how, and by whom.
 

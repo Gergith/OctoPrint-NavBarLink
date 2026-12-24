@@ -48,7 +48,7 @@ Last updated for version 0.7.4.
 | Keeping links after a reload | – | ✅ | ✅ |
 | Converting the single link of versions 0.1 and 0.2 | – | ✅ | ✅ |
 | Installing from GitHub's address | – | ✅ With pip, not from the Plugin Manager | – |
-| Updating from inside OctoPrint | – | – | – |
+| Updating from inside OctoPrint | – | ✅ | – |
 
 ## Help fill in the gaps
 
