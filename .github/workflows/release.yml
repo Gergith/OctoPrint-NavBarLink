@@ -28,6 +28,7 @@ jobs:
             exit 1
           fi
           scripts/release-notes.sh "$version" > notes.md
-          gh release create "$version" --target "$GITHUB_SHA" --notes-file notes.md --title "Navbar Link $version"
+          # OctoPrint puts the plugin's name in front of the title in its update notice.
+          gh release create "$version" --target "$GITHUB_SHA" --notes-file notes.md --title "$version"
         env:
           GH_TOKEN: ${{ github.token }}
