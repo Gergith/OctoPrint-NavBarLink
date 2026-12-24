@@ -13,9 +13,15 @@ const root = path.resolve(__dirname, "..");
 const version = fs.readFileSync(`${root}/setup.py`, "utf8").match(/^plugin_version = "(.+)"/m)[1];
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
-function answers(url) {
+// OctoPrint shows a waiting page while it starts, so look for the real login page.
+function showsLogin(url) {
   return new Promise((done) => {
-    http.get(url, (r) => { r.resume(); done(r.statusCode < 400); }).on("error", () => done(false));
+    http.get(`${url}login/`, (r) => {
+      let body = "";
+      r.on("data", (part) => { body += part; });
+      r.on("end", () => done(body.includes("login-user")));
+      r.on("error", () => done(false));
+    }).on("error", () => done(false));
   });
 }
 
@@ -38,7 +44,7 @@ async function startOctoPrint(settings, port = 5055) {
     fs.rmSync(base, { recursive: true, force: true });
   };
   for (let i = 0; i < 120; i++) {
-    if (await answers(url)) return { url, base, stop };
+    if (await showsLogin(url)) return { url, base, stop };
     await sleep(500);
   }
   console.error(fs.readFileSync(`${base}/output.log`, "utf8").slice(-3000));
